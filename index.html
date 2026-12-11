@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080609" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>A hundred little reasons</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: #080609;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      #sky {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        background: radial-gradient(
+          ellipse at 50% 45%,
+          #240d19 0%,
+          #12080f 45%,
+          #080609 80%
+        );
+        user-select: none;
+        -webkit-user-select: none;
+        pointer-events: none;
+      }
+      canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .words {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        text-align: center;
+        opacity: 0;
+        color: #f2e7dc;
+        font-family: Quicksand, "Avenir Next", sans-serif;
+        font-weight: 500;
+        line-height: 1.45;
+        text-shadow:
+          0 0 18px #080609,
+          0 0 8px #080609;
+      }
+      .big {
+        top: 36%;
+        font-size: clamp(22px, 6.4vw, 36px);
+        max-width: 620px;
+        margin: auto;
+      }
+      #title {
+        left: 12px;
+        right: 12px;
+        white-space: nowrap;
+        top: calc(env(safe-area-inset-top) + 20px);
+        font-family: Parisienne, "Snell Roundhand", cursive;
+        font-size: clamp(28px, 10vw, 56px);
+        font-weight: 400;
+      }
+      #over,
+      #more,
+      #detail,
+      #s2,
+      #s3 {
+        top: 73%;
+        font-size: clamp(19px, 5.4vw, 30px);
+      }
+      .say {
+        top: 15%;
+        font-size: clamp(19px, 5.6vw, 30px);
+      }
+      .say.low {
+        top: 75%;
+      }
+      #letter {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      #letter .words {
+        position: static;
+        max-width: 420px;
+      }
+      .ln {
+        font-size: min(4.4vw, 2.4vh, 20px);
+        margin-bottom: 0.6em;
+      }
+      .gap {
+        margin-top: 0.8em;
+      }
+      #letter #happy {
+        font-family: Parisienne, "Snell Roundhand", cursive;
+        font-weight: 400;
+        font-size: min(12vw, 6.4vh, 58px);
+        color: #e3b4b4;
+        margin-top: 0.6em;
+        line-height: 1.25;
+      }
+      #letter #close {
+        font-size: min(3.8vw, 2vh, 16px);
+        color: #e8c9ad;
+        margin-top: 1.4em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sky">
+      <canvas
+        id="c"
+        role="img"
+        aria-label="Eight stars form a heart, then a hundred reasons form a heart and an infinity symbol"
+      ></canvas>
+      <p class="words big" id="o1">Hii 👋🏻 Cutie!!! </p>
+      <p class="words big" id="o2">
+        I tried counting why I like you... I got a bit carried away... 😌😌
+      </p>
+      <p class="words" id="s2">
+        Eight months, eight little stars,<br />and one very lucky me got the best star 😍😍...
+      </p> 
+      <p class="words" id="s3">Joined them up<br />and look what they made.... 😁😁😁😁😁</p>
+      <h1 class="words" id="title">100 Reasons Why You</h1>
+      <p class="words" id="over">Turns out, 100 wasn't even close....</p>
+      <p class="words" id="more">You keep giving me new ones...</p>
+      <p class="words" id="detail">Not that I'm complaining...</p>
+      <p class="words say">More late-night calls...</p>
+      <p class="words say low">More of that smile...</p>
+      <p class="words say">More silly fights<br />(I'll win)...</p>
+      <p class="words say low">More surprises, please...</p>
+      <p class="words say">More blushing, obviously....</p>
+      <p class="words say low">More of YOU...</p>
+      <div id="letter">
+        <p class="words ln">8 months of you and me ❤️</p>
+        <p class="words ln">Smiles I didn't plan.</p>
+        <p class="words ln">Chats that never stay short.</p>
+        <p class="words ln">And me, liking you a little more every day.</p>
+        <p class="words ln gap">100 reasons found.</p>
+        <p class="words ln">Still counting, cutie.</p>
+        <h2 class="words" id="happy">Happy 8 Months<br />to Our Fix-Fix ♥️</h2>
+        <p class="words" id="close">P.S. You're stuck with me now.... 😄😄😄</p>
+      </div>
+    </div>
+
+    <script>
+      const R =
+        `Your smile|That cute grin|Your sweet voice|Your soft side|Your silly side|Your calm vibe|Your big heart|Your patience|Your honesty|Your maturity|Your wit|Your charm|Your teasing|Your kindness|Your warmth|Your focus|Your confidence|Your sweet efforts|Your cute quirks|Your random jokes|Our long calls|Our silly talks|Our inside jokes|Our little fights|Our giggles|Our cosy silences|Our sweet banter|Our random chats|Our tiny moments|Our little world|You listen to me|You remember dates|You plan surprises|You respect my pace|You get me|You make me blush|You make me laugh|You calm me down|You try for me|You make time|You notice things|You take it slow|You explain so well|You think ahead|You stay steady|You are so you|You tease me nicely|You hear me out|You adjust for me|You keep it real|My favourite hello|My happy thought|My sweet distraction|My calm place|My cutie|My kind of cute|My daily smile|My favourite voice|My lucky find|My favourite person|That shy smile|Those sweet words|Those cute replies|Those surprises|Those little cares|That calm tone|That playful mood|That quiet care|That clever mind|That gentle way|Butterflies, still|Blushing at texts|Smiling at my phone|Waiting for your call|Missing you a bit|Thinking of you|Learning you daily|Liking you more|Feeling at ease|Feeling special|So thoughtful|So understanding|So patient|So sweet|So genuine|So caring|So considerate|So respectful|So practical|Annoyingly cute|Cute when serious|Sweet without trying|Worth the wait|Different, yet us|Your point of view|Your gentle ways|More every day|Still discovering you|Us, becoming us|Simply, you`.split(
+          "|",
+        );
+
+      const $ = (id) => document.getElementById(id);
+      const cv = $("c"),
+        ctx = cv.getContext("2d");
+      const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const TAU = Math.PI * 2,
+        SANS = 'Quicksand,"Avenir Next",sans-serif',
+        WF = "600";
+      const COL = [
+        "#c58f94",
+        "#a52f45",
+        "#e3b4b4",
+        "#e8c9ad",
+        "#f3e9df",
+        "#8d2038",
+      ];
+      const WORD = [
+        "#f3e9df",
+        "#e3b4b4",
+        "#d98c98",
+        "#e8c9ad",
+        "#f3e9df",
+        "#c9697a",
+      ];
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const clamp = (v) => Math.max(0, Math.min(1, v));
+      const ease = (v) =>
+        v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+      const mix = (a, b, k) => a + (b - a) * k;
+      const PRE = 14;
+      const F = 80;
+      const RIM = 1.055; /* outline sits just outside the words */
+
+      let W = 0,
+        H = 0,
+        DPR = 1,
+        T = 0,
+        A = -PRE,
+        last = 0;
+      let words = [],
+        geo,
+        layer,
+        lit,
+        tip = [],
+        parts = [],
+        dust = [],
+        gathered = false,
+        split = false,
+        loosened = false;
+
+      /* ---------- Heart geometry ---------- */
+      const heart = (t) => [
+        16 * Math.sin(t) ** 3,
+        13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t),
+      ];
+      const POLY = Array.from({ length: 720 }, (_, i) =>
+        heart((i / 720) * TAU),
+      );
+      function spans(y) {
+        const xs = [];
+        POLY.forEach((a, i) => {
+          const b = POLY[(i + 1) % POLY.length];
+          if (a[1] > y !== b[1] > y)
+            xs.push(a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0]));
+        });
+        xs.sort((a, b) => a - b);
+        const o = [];
+        for (let i = 0; i + 1 < xs.length; i += 2) o.push([xs[i], xs[i + 1]]);
+        return o;
+      }
+      function inner(ys) {
+        return ys.map(spans).reduce((res, next) => {
+          const o = [];
+          for (const a of res)
+            for (const b of next) {
+              const l = Math.max(a[0], b[0]),
+                r = Math.min(a[1], b[1]);
+              if (r > l) o.push([l, r]);
+            }
+          return o;
+        });
+      }
+
+      /* outline grows from the bottom point up both sides */
+      function outline(g, k, alpha) {
+        if (k <= 0) return;
+        g.save();
+        g.lineCap = "round";
+        g.lineJoin = "round";
+        for (const side of [1, -1]) {
+          g.beginPath();
+          for (let j = 0; j <= Math.round(360 * k); j++) {
+            const [x, y] = POLY[(360 + side * j + 720) % 720];
+            g[j ? "lineTo" : "moveTo"](
+              geo.cx + x * geo.s * RIM,
+              geo.py(-2.5 + (y + 2.5) * RIM),
+            );
+          }
+          g.strokeStyle = "#c9697a";
+          g.lineWidth = 6;
+          g.globalAlpha = alpha * 0.2;
+          g.stroke();
+          g.strokeStyle = "#e3b4b4";
+          g.lineWidth = 1.4;
+          g.globalAlpha = alpha;
+          g.stroke();
+        }
+        g.restore();
+      }
+
+      function fitTitle() {
+        const el = $("title");
+        el.style.fontSize = "";
+        let fs = parseFloat(getComputedStyle(el).fontSize);
+        while (el.scrollWidth > el.clientWidth && fs > 18)
+          el.style.fontSize = --fs + "px";
+        return el.offsetTop + el.offsetHeight;
+      }
+
+      /* even out the rows by moving and swapping phrases */
+      function balance(segs, unit) {
+        const t =
+          segs.reduce((n, g) => n + g.used, 0) /
+          segs.reduce((n, g) => n + g.w, 0);
+        const dev = (g, u) => (u / g.w - t) ** 2;
+        for (let pass = 0; pass < 25; pass++) {
+          let changed = false;
+          for (const a of segs)
+            for (const b of segs) {
+              if (a === b) continue;
+              for (let m = 0; m < a.ids.length; m++) {
+                const i = a.ids[m],
+                  du = unit[i] + 0.5,
+                  now = dev(a, a.used) + dev(b, b.used) - 1e-12;
+                if (
+                  a.ids.length > 1 &&
+                  dev(a, a.used - du) + dev(b, b.used + du) < now
+                ) {
+                  a.ids.splice(m, 1);
+                  b.ids.push(i);
+                  a.used -= du;
+                  b.used += du;
+                  changed = true;
+                  break;
+                }
+                for (let n = 0; n < b.ids.length; n++) {
+                  const j = b.ids[n],
+                    d = unit[j] - unit[i];
+                  if (dev(a, a.used + d) + dev(b, b.used - d) < now) {
+                    a.ids[m] = j;
+                    b.ids[n] = i;
+                    a.used += d;
+                    b.used -= d;
+                    changed = true;
+                    break;
+                  }
+                }
+              }
+            }
+          if (!changed) break;
+        }
+      }
+
+      function layout() {
+        const head = fitTitle() + 18,
+          avail = H - head - 30;
+        const s = Math.min((W - 20) / (32 * RIM), avail / (28.9 * RIM));
+        const sy = s * Math.max(1, Math.min(1.18, avail / (28.9 * RIM * s)));
+        const top = head + Math.max(0, (avail - 28.9 * sy) * 0.4);
+        geo = { s, sy, cx: W / 2 };
+        geo.py = (y) => top + (11.9 - y) * sy;
+
+        ctx.font = `${WF} 100px ${SANS}`;
+        const unit = R.map((t) => ctx.measureText(t).width / 100);
+        const order = R.map((_, i) => i).sort((a, b) => unit[b] - unit[a]);
+        let best = null;
+        for (let rows = 14; rows <= 34; rows++) {
+          const h = 27.8 / rows,
+            segs = [];
+          for (let r = 0; r < rows; r++) {
+            const hi = 11.5 - r * h;
+            for (const [a, b] of inner([
+              hi - 0.25 * h,
+              hi - 0.5 * h,
+              hi - 0.75 * h,
+            ]))
+              if ((b - a) * s >= 44)
+                segs.push({
+                  x: geo.cx + a * s,
+                  w: (b - a) * s,
+                  y: geo.py(hi - 0.5 * h),
+                  ids: [],
+                  used: -0.5,
+                });
+          }
+          if (!segs.length || segs.length > 100) continue;
+          for (const i of order) {
+            let pick = segs[0],
+              v = Infinity;
+            for (const g of segs) {
+              const n = (g.used + unit[i] + 0.5) / g.w;
+              if (n < v) {
+                v = n;
+                pick = g;
+              }
+            }
+            pick.used += unit[i] + 0.5;
+            pick.ids.push(i);
+          }
+          if (segs.some((g) => !g.ids.length)) continue;
+          balance(segs, unit);
+          const cap = h * sy * 0.84;
+          const fonts = segs.map((g) => Math.min(cap, g.w / g.used));
+          const loose = segs.filter(
+            (g, n) => g.w / (g.used * fonts[n]) > 1.15,
+          ).length;
+          const score =
+            Math.min(...fonts) * 2 +
+            fonts.reduce((a, b) => a + b, 0) / fonts.length -
+            loose * 0.6;
+          if (!best || score > best.score)
+            best = { score, segs, cap, low: 11.5 - rows * h };
+        }
+
+        words = [];
+        for (const g of best.segs) {
+          const f = Math.min(best.cap, g.w / g.used);
+          const ids = g.ids
+            .slice()
+            .sort((a, b) => ((a * 37) % 101) - ((b * 37) % 101));
+          const total = ids.reduce((n, i) => n + unit[i] * f, 0);
+          const sx =
+            ids.length > 1
+              ? 1
+              : Math.min(1.25, g.w / total); /* stretch a lone phrase */
+          const gap =
+            ids.length > 1
+              ? (g.w - total) / (ids.length - 1)
+              : 0; /* justify the rest */
+          let x = ids.length > 1 ? g.x : g.x + (g.w - total * sx) / 2;
+          for (const i of ids) {
+            words[i] = {
+              t: R[i],
+              f,
+              sx,
+              x: x + (unit[i] * f * sx) / 2,
+              y: g.y,
+              c: WORD[(i * 7) % WORD.length],
+            };
+            x += unit[i] * f * sx + gap;
+          }
+        }
+
+        tip = [];
+        for (let y = best.low - 0.4; y > -16.6; y -= 0.55)
+          for (const [a, b] of spans(y))
+            for (let x = a * s; x <= b * s; x += 6)
+              tip.push([geo.cx + x + rnd(-1, 1), geo.py(y) + rnd(-1, 1)]);
+        layer = cache(false);
+        lit = cache(true);
+      }
+
+      function drawWord(g, w, dy, color) {
+        g.save();
+        g.translate(w.x, w.y + dy);
+        g.scale(w.sx, 1);
+        g.font = `${WF} ${w.f}px ${SANS}`;
+        g.fillStyle = color;
+        g.fillText(w.t, 0, 0);
+        g.restore();
+      }
+
+      function cache(bright) {
+        const c = document.createElement("canvas");
+        c.width = cv.width;
+        c.height = cv.height;
+        const g = c.getContext("2d", { willReadFrequently: !bright });
+        g.setTransform(DPR, 0, 0, DPR, 0, 0);
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        if (bright) {
+          g.shadowColor = "#e8a0a8";
+          g.shadowBlur = 8 * DPR;
+        }
+        for (const w of words) drawWord(g, w, 0, bright ? "#fff4ea" : w.c);
+        g.fillStyle = "#c9697a";
+        for (const [x, y] of tip) g.fillRect(x, y, 1.8, 1.8);
+        outline(g, 1, 0.85);
+        return c;
+      }
+
+      /* ---------- Sprites ---------- */
+      function sprite(color) {
+        const c = document.createElement("canvas");
+        c.width = c.height = 64;
+        const g = c.getContext("2d");
+        const glow = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+        glow.addColorStop(0, color + "66");
+        glow.addColorStop(1, color + "00");
+        g.fillStyle = glow;
+        g.fillRect(0, 0, 64, 64);
+        g.fillStyle = color;
+        g.beginPath();
+        g.moveTo(32, 46);
+        g.bezierCurveTo(14, 34, 15, 21, 23, 19);
+        g.bezierCurveTo(28, 18, 31, 21, 32, 25);
+        g.bezierCurveTo(33, 21, 36, 18, 41, 19);
+        g.bezierCurveTo(49, 21, 50, 34, 32, 46);
+        g.fill();
+        return c;
+      }
+      const SPR = COL.map(sprite);
+
+      /* ---------- Eight stars that make a heart ---------- */
+      const KT = [
+        0,
+        0.85,
+        1.7,
+        2.4,
+        Math.PI,
+        TAU - 2.4,
+        TAU - 1.7,
+        TAU - 0.85,
+        TAU,
+      ];
+      const SIZE = [3, 2.2, 2.8, 2.1, 3.2, 2.1, 2.8, 2.2];
+      function onHeart(t) {
+        const s = Math.min((W * 0.76) / 32, (H * 0.4) / 29),
+          [x, y] = heart(t);
+        return [W / 2 + x * s, H * 0.43 - (y + 2.5) * s];
+      }
+      const curve = (i, k) => onHeart(mix(KT[i], KT[i + 1], k));
+      const spot = (i) => onHeart(KT[i]);
+      function dot(x, y, r, color, a) {
+        ctx.fillStyle = color;
+        ctx.globalAlpha = a * 0.12;
+        ctx.beginPath();
+        ctx.arc(x, y, r * 4.5, 0, TAU);
+        ctx.fill();
+        ctx.globalAlpha = a;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, TAU);
+        ctx.fill();
+      }
+      function prologue() {
+        const lineAlpha = 1 - clamp((T - 20.5) / 1.2);
+        if (lineAlpha > 0) {
+          ctx.lineCap = "round";
+          for (let i = 0; i < 8; i++) {
+            const k = clamp((T - 14.5 - i * 0.55) / 0.55);
+            if (!k) continue;
+            ctx.beginPath();
+            for (let j = 0; j <= 30; j++) {
+              const [x, y] = curve(i, (k * j) / 30);
+              ctx[j ? "lineTo" : "moveTo"](x, y);
+            }
+            ctx.strokeStyle = "#c58f94";
+            ctx.lineWidth = 6;
+            ctx.globalAlpha = 0.15 * lineAlpha;
+            ctx.stroke();
+            ctx.strokeStyle = "#e8c9ad";
+            ctx.lineWidth = 1.4;
+            ctx.globalAlpha = 0.8 * lineAlpha;
+            ctx.stroke();
+          }
+        }
+        const fadeOut = 1 - clamp((T - 21) / 2);
+        for (let i = 0; i < 8; i++) {
+          const u = T - 9.3 - i * 0.6;
+          if (u < 0 || !fadeOut) continue;
+          const k = RM ? 1 : ease(clamp(u / 1.1)),
+            [sx, sy] = spot(i);
+          const x = sx - (1 - k) * 46,
+            y = sy + (1 - k) * 30;
+          if (k < 1) {
+            ctx.strokeStyle = "#e8c9ad";
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = 0.5 * (1 - k);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x - 34 * (1 - k), y + 22 * (1 - k));
+            ctx.stroke();
+          }
+          const tw = RM ? 1 : 0.8 + 0.2 * Math.sin(T * 1.6 + i * 2);
+          dot(
+            x,
+            y,
+            SIZE[i],
+            i % 2 ? "#f3e9df" : "#e8c9ad",
+            clamp(u / 0.6) * fadeOut * tw,
+          );
+        }
+        if (T > 20.5) {
+          for (let j = 0; j < 280; j++) {
+            const delay = ((j * 0.381) % 1) * 1.2;
+            const k = RM ? 1 : ease(clamp((T - 20.5 - delay) / 2.6));
+            const a =
+              clamp((T - 20.5 - delay * 0.5) / 0.4) *
+              (1 - clamp((k - 0.8) / 0.2));
+            if (a <= 0) continue;
+            const [x, y] = curve(j % 8, (j * 0.618) % 1);
+            const bend = Math.sin(k * Math.PI) * Math.sin(j) * 55;
+            dot(
+              mix(x, W / 2 + (((j * 0.77) % 1) - 0.5) * W * 0.6, k) + bend,
+              mix(y, geo.py(-2.5) + (((j * 0.53) % 1) - 0.5) * geo.sy * 20, k),
+              0.7 + (j % 4) * 0.3,
+              COL[j % 5],
+              a * 0.85,
+            );
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* ---------- Heart dissolves ---------- */
+      function dissolve() {
+        const d = layer
+          .getContext("2d")
+          .getImageData(0, 0, layer.width, layer.height).data;
+        const src = [];
+        const step = Math.max(2, Math.round(DPR * 1.5));
+        for (let y = 0; y < layer.height; y += step)
+          for (let x = 0; x < layer.width; x += step)
+            if (d[(y * layer.width + x) * 4 + 3] > 110)
+              src.push([x / DPR, y / DPR]);
+        const N = W < 700 ? 900 : 1400;
+        const midY = geo.py(-2.5);
+        parts = Array.from({ length: N }, (_, i) => {
+          const [x, y] = src[Math.floor(Math.random() * src.length)] || [
+            geo.cx,
+            midY,
+          ];
+          const a = Math.atan2(y - midY, x - geo.cx) + rnd(-0.6, 0.6),
+            v = rnd(12, 105);
+          const depth = Math.random();
+          return {
+            x,
+            y,
+            px: x,
+            py: y,
+            vx: Math.cos(a) * v,
+            vy: Math.sin(a) * v - 12,
+            size: 11 + depth * depth * 15,
+            a: 0.5 + depth * 0.5,
+            c: i % COL.length,
+            ph: rnd(0, TAU),
+            u: i / N,
+            lane: Math.random() + Math.random() - 1,
+            delay: rnd(0, 1),
+          };
+        });
+      }
+
+      /* ---------- Infinity geometry ---------- */
+      const band = () => Math.min(50, W * 0.12);
+      function lem(t) {
+        const a = Math.min(W / 2 - band() / 2 - 10, 310),
+          d = 1 + Math.sin(t) ** 2;
+        return [
+          W / 2 + (a * Math.cos(t)) / d,
+          H * 0.44 + (a * 1.4 * Math.sin(t) * Math.cos(t)) / d,
+        ];
+      }
+      function onLoop(p, time) {
+        const t = p.u * TAU + (RM ? 0 : time * 0.36);
+        const [x, y] = lem(t),
+          [x2, y2] = lem(t + 0.01),
+          n = Math.hypot(x2 - x, y2 - y) || 1;
+        const o = p.lane * band() * 0.55;
+        return [x - ((y2 - y) / n) * o, y + ((x2 - x) / n) * o];
+      }
+      function core(alpha) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const [x, y] = lem((i / 180) * TAU);
+          ctx[i ? "lineTo" : "moveTo"](x, y);
+        }
+        for (const [w, a] of [
+          [1.5, 0.05],
+          [1, 0.09],
+          [0.55, 0.12],
+          [0.15, 0.2],
+        ]) {
+          ctx.lineWidth = band() * w;
+          ctx.strokeStyle = `rgba(150,40,65,${a * alpha})`;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      /* ---------- Two streams ---------- */
+      function stream(p, i, flow) {
+        const side = i % 2;
+        const u = (((p.u + (side ? -1 : 1) * flow * 0.045) % 1) + 1) % 1;
+        const y =
+          H * (side ? 0.6 : 0.33) +
+          Math.sin(u * TAU * 1.3 + (RM ? 0 : T * 0.7) + side * 2) * H * 0.04 +
+          p.lane * 20;
+        return [u * (W + 80) - 40, y];
+      }
+      const says = [...document.querySelectorAll(".say")];
+      const sayAt = (i) => 64.2 + i * 2.6;
+      function puffs() {
+        says.forEach((el, i) => {
+          const k = clamp((A - sayAt(i) - 1.9) / 1);
+          if (RM || k <= 0 || k >= 1) return;
+          const y = H * (i % 2 ? 0.78 : 0.18);
+          for (let j = 0; j < 22; j++) {
+            const z = 8 + (j % 4) * 3;
+            ctx.globalAlpha = Math.sin(k * Math.PI) * 0.75;
+            ctx.drawImage(
+              SPR[j % COL.length],
+              W / 2 +
+                (j / 21 - 0.5) * Math.min(W * 0.75, 420) * (1 + k * 0.25) -
+                z / 2,
+              y + Math.sin(j * 2.4) * (8 + k * 36) - k * 18 - z / 2,
+              z,
+              z,
+            );
+          }
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      /* ---------- Final heart ---------- */
+      function star(p) {
+        const t = p.u * TAU,
+          k = 1 + p.lane * 0.1;
+        const s = Math.min((W - 20) / 32, (H - 40) / 30);
+        const [x, y] = heart(t);
+        return [
+          W / 2 + x * s * k + (RM ? 0 : Math.sin(T * 0.4 + p.ph) * 4),
+          H / 2 - (y + 2.5) * s * k + (RM ? 0 : Math.cos(T * 0.35 + p.ph) * 4),
+        ];
+      }
+
+      function drawParts(alpha, shrink) {
+        if (!RM) {
+          ctx.lineWidth = 1;
+          ctx.globalAlpha = 0.28 * alpha;
+          for (let c = 0; c < COL.length; c++) {
+            ctx.strokeStyle = COL[c];
+            ctx.beginPath();
+            for (const p of parts) {
+              if (p.c !== c) continue;
+              const dx = p.x - p.px,
+                dy = p.y - p.py,
+                d = Math.hypot(dx, dy);
+              if (d < 0.4 || d > 40) continue;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x - dx * 6, p.y - dy * 6);
+            }
+            ctx.stroke();
+          }
+        }
+        for (const p of parts) {
+          const z = p.size * shrink;
+          ctx.globalAlpha = p.a * alpha;
+          ctx.drawImage(SPR[p.c], p.x - z / 2, p.y - z / 2, z, z);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* ---------- Background stars ---------- */
+      function drawDust(dt) {
+        for (const d of dust) {
+          if (!RM) {
+            if (d.pull && T < 9) {
+              d.x += (0.5 - d.x) * dt * 0.2;
+              d.y += (0.45 - d.y) * dt * 0.2;
+            } else {
+              d.y -= d.v * dt;
+              d.x += Math.sin(T * 0.3 + d.ph) * 0.003 * dt;
+              if (d.y < 0) d.y = 1;
+            }
+          }
+          ctx.globalAlpha =
+            clamp((T - d.born) / 2) *
+            (0.25 + 0.35 * (0.5 + 0.5 * Math.sin(T * d.tw + d.ph)));
+          ctx.fillStyle = d.c;
+          if (d.pull && T < 9 && !RM) {
+            ctx.strokeStyle = d.c;
+            ctx.lineWidth = d.r * 0.8;
+            ctx.beginPath();
+            ctx.moveTo(d.x * W, d.y * H);
+            ctx.lineTo(
+              (d.x + (d.x - 0.5) * 0.1) * W,
+              (d.y + (d.y - 0.45) * 0.1) * H,
+            );
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(d.x * W, d.y * H, d.r, 0, TAU);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* ---------- Words on screen ---------- */
+      function fade(el, start, end, t = A, dur = 1.2) {
+        const a = clamp((t - start) / dur) * (end ? clamp((end - t) / 0.9) : 1);
+        el.style.opacity = a;
+        el.style.transform = RM
+          ? "none"
+          : `translateY(${(1 - clamp((t - start) / 1.8)) * 12}px)`;
+      }
+      const lines = [...document.querySelectorAll(".ln")],
+        at = [1, 2.4, 3.8, 5.2, 6.8, 8.2];
+
+      function captions() {
+        fade($("o1"), 1.2, 4.8, T);
+        fade($("o2"), 5, 9, T);
+        fade($("s2"), 9.5, 14.8, T);
+        fade($("s3"), 15.2, 22, T);
+        fade($("title"), 9.3, 40);
+        fade($("over"), 41.2, 46);
+        fade($("more"), 50, 55.5);
+        fade($("detail"), 56, 63);
+        says.forEach((el, i) => fade(el, sayAt(i), sayAt(i) + 2.6, A, 0.7));
+        lines.forEach((el, i) => fade(el, F + at[i]));
+        fade($("happy"), F + 10);
+        fade($("close"), F + 11.8);
+      }
+
+      /* ---------- Heart scenes ---------- */
+      function formHeart() {
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        words.forEach((w, i) => {
+          const u = A - 10 - ((i * 37) % 100) * 0.17;
+          if (u < 0) return;
+          const k = RM ? 1 : 1 - Math.pow(1 - clamp(u / 0.7), 3);
+          ctx.globalAlpha = k;
+          drawWord(ctx, w, (1 - k) * 8, w.c);
+          if (!RM && u < 0.7) {
+            const z = 12 + u * 30;
+            ctx.globalAlpha = 0.55 * (1 - u / 0.7);
+            ctx.drawImage(SPR[i % COL.length], w.x - z / 2, w.y - z / 2, z, z);
+          }
+        });
+        ctx.globalAlpha = clamp((A - 27) / 2);
+        ctx.fillStyle = "#c9697a";
+        for (const [x, y] of tip) ctx.fillRect(x, y, 1.8, 1.8);
+        ctx.globalAlpha = 1;
+        outline(ctx, ease(clamp((A - 27) / 4)), 0.85);
+      }
+
+      function beat(phase) {
+        const p = phase % 1;
+        return (
+          Math.exp(-(((p - 0.1) / 0.06) ** 2)) +
+          0.6 * Math.exp(-(((p - 0.32) / 0.07) ** 2))
+        );
+      }
+
+      function heartScene() {
+        const k = clamp((A - 36) / 4);
+        const q = Math.max(0, A - 32);
+        const pulse = RM ? 0 : beat(q * 0.8 + Math.max(0, A - 36) ** 2 * 0.14);
+        const scale = RM ? 1 : 1 + pulse * (0.015 + 0.008 * k) + ease(k) * 0.01;
+        const cy = geo.py(-2.5),
+          gone = clamp((A - 40) / 1);
+        ctx.save();
+        ctx.translate(geo.cx, cy);
+        ctx.scale(scale, scale);
+        ctx.translate(-geo.cx, -cy);
+        ctx.globalAlpha = 1 - gone;
+        ctx.drawImage(layer, 0, 0, W, H);
+        ctx.globalAlpha = (1 - gone) * clamp(k * 0.8 + pulse * 0.2);
+        ctx.drawImage(lit, 0, 0, W, H);
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        if (A < 40) {
+          const orbit = clamp((A - 32) / 2);
+          for (let i = 0; i < 36; i++) {
+            const a = (i / 36) * TAU + (RM ? 0 : T * 0.16);
+            ctx.globalAlpha = orbit * 0.65;
+            const z = 10 + (i % 4) * 3;
+            ctx.drawImage(
+              SPR[i % COL.length],
+              geo.cx + Math.cos(a) * geo.s * (17.5 + (i % 3)) - z / 2,
+              cy + Math.sin(a) * geo.sy * (16.5 + (i % 5) * 0.6) - z / 2,
+              z,
+              z,
+            );
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      /* ---------- Timeline ---------- */
+      function frame(now) {
+        const dt = Math.min((now - last) / 1000 || 0, 0.05);
+        last = now;
+        T += dt;
+        A = T - PRE;
+        requestAnimationFrame(frame);
+        ctx.clearRect(0, 0, W, H);
+        drawDust(dt);
+        captions();
+
+        if (T >= 9 && T < 25) prologue();
+
+        if (A >= 10 && A < 32) formHeart();
+        else if (A >= 32 && A < 41) heartScene();
+
+        if (A >= 40 && !parts.length) dissolve();
+        if (!parts.length) return;
+
+        for (const p of parts) {
+          p.px = p.x;
+          p.py = p.y;
+        }
+
+        if (A < 46) {
+          if (!RM) {
+            const drag = Math.pow(0.62, dt);
+            for (const p of parts) {
+              p.vx = (p.vx + Math.sin(p.y * 0.014 + T + p.ph) * 38 * dt) * drag;
+              p.vy =
+                (p.vy + Math.cos(p.x * 0.014 + T * 0.8 + p.ph) * 38 * dt) *
+                drag;
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.x = Math.max(6, Math.min(W - 6, p.x));
+              p.y = Math.max(6, Math.min(H - 6, p.y));
+            }
+          }
+          drawParts(clamp((A - 40) / 0.8), 1);
+        } else if (A < 63) {
+          if (!gathered) {
+            gathered = true;
+            for (const p of parts) {
+              p.sx = p.x;
+              p.sy = p.y;
+            }
+          }
+          for (const p of parts) {
+            const k = RM ? 1 : ease(clamp((A - 46 - p.delay) / 3.5));
+            const [x, y] = onLoop(p, T),
+              bend = Math.sin(k * Math.PI) * Math.sin(p.ph) * 45;
+            p.x = mix(p.sx, x, k) + bend;
+            p.y = mix(p.sy, y, k) - bend * 0.5;
+          }
+          core(clamp((A - 48) / 3));
+          drawParts(1, 1 - 0.15 * clamp((A - 46) / 4));
+        } else if (A < F) {
+          if (!split) {
+            split = true;
+            for (const p of parts) {
+              p.sx = p.x;
+              p.sy = p.y;
+            }
+          }
+          const flow = RM ? 0 : Math.max(0, A - 67.8);
+          parts.forEach((p, i) => {
+            const k = RM ? 1 : ease(clamp((A - 63 - p.u * 1.2) / 3.5));
+            const [x, y] = stream(p, i, flow);
+            p.x = mix(p.sx, x, k);
+            p.y = mix(p.sy, y, k);
+          });
+          core(clamp(1 - (A - 63) / 2.5));
+          drawParts(0.9, 0.85);
+          puffs();
+        } else {
+          if (!loosened) {
+            loosened = true;
+            for (const p of parts) {
+              p.sx = p.x;
+              p.sy = p.y;
+            }
+          }
+          for (const p of parts) {
+            const k = RM ? 1 : ease(clamp((A - F - p.delay * 1.5) / 5));
+            const [x, y] = star(p);
+            p.x = mix(p.sx, x, k);
+            p.y = mix(p.sy, y, k);
+          }
+          drawParts(
+            mix(0.9, 0.4, clamp((A - F) / 4)),
+            0.85 - 0.2 * clamp((A - F) / 5),
+          );
+        }
+      }
+
+      /* ---------- Setup ---------- */
+      function resize() {
+        const r = $("sky").getBoundingClientRect();
+        if (W && Math.abs(r.width - W) < 2 && Math.abs(r.height - H) < 80)
+          return;
+        W = r.width;
+        H = r.height;
+        DPR = Math.min(devicePixelRatio || 1, 2);
+        cv.width = W * DPR;
+        cv.height = H * DPR;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        layout();
+      }
+
+      async function wake() {
+        try {
+          await navigator.wakeLock.request("screen");
+        } catch (e) {}
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) wake();
+      });
+
+      async function start() {
+        const fonts = Promise.all([
+          document.fonts.load("600 16px Quicksand"),
+          document.fonts.load("500 16px Quicksand"),
+          document.fonts.load("400 40px Parisienne"),
+        ]);
+        try {
+          await Promise.race([fonts, new Promise((r) => setTimeout(r, 2500))]);
+        } catch (e) {}
+        dust = Array.from({ length: 230 }, (_, i) => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: rnd(0.4, 1.4),
+          v: rnd(0.002, 0.009),
+          ph: rnd(0, TAU),
+          tw: rnd(0.5, 1.8),
+          born: rnd(0, 6),
+          pull: i % 7 === 0,
+          c: COL[i % 5],
+        }));
+        resize();
+        addEventListener("resize", resize);
+        wake();
+        fonts.then(() => layout()).catch(() => {});
+        requestAnimationFrame(frame);
+      }
+      start();
+    </script>
+  </body>
+</html>
